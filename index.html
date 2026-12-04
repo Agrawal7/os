@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BCAC 0022 Operating Systems exam preparation: actual PYQs, priority questions, predictions and fully solved numericals in simple Hinglish. Works fully offline from one HTML file.">
+  <meta name="theme-color" content="#17232b">
+  <meta name="color-scheme" content="light">
+  <title>BCAC 0022 OS Exam Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Study navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">OS</div>
+        <div>
+          <strong>Exam Lab</strong>
+          <span>BCAC 0022</span>
+        </div>
+      </div>
+
+      <div class="exam-chip">
+        <span class="dot"></span>
+        BCA 2nd Year · Sem 3
+        <small>End-Term preparation</small>
+      </div>
+
+      <p class="offline-chip" title="The entire study site is embedded in this one HTML file. No internet connection is needed.">
+        <svg class="inline-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
+        Offline-ready · one file
+      </p>
+
+      <nav class="side-nav">
+        <a href="#dashboard" class="nav-link" data-nav="dashboard"><span class="nav-ico">01</span><span>Dashboard</span></a>
+        <a href="#pyq" class="nav-link" data-nav="pyq"><span class="nav-ico">02</span><span>Repeated PYQs</span><span class="nav-count" id="nav-count-pyq">0</span></a>
+        <a href="#important" class="nav-link" data-nav="important"><span class="nav-ico">03</span><span>Important Questions</span><span class="nav-count" id="nav-count-important">0</span></a>
+        <a href="#predicted" class="nav-link" data-nav="predicted"><span class="nav-ico">04</span><span>Predicted Questions</span><span class="nav-count" id="nav-count-predicted">0</span></a>
+        <a href="#numerical" class="nav-link" data-nav="numerical"><span class="nav-ico">05</span><span>Numerical Practice</span><span class="nav-count" id="nav-count-numerical">0</span></a>
+        <a href="#revision" class="nav-link" data-nav="revision"><span class="nav-ico">06</span><span>Quick Revision</span></a>
+        <a href="#modules" class="nav-link" data-nav="modules"><span class="nav-ico">07</span><span>Module-wise Study</span></a>
+      </nav>
+
+      <div class="side-progress">
+        <div class="side-progress-top">
+          <span>Your progress</span>
+          <strong id="side-progress-percent">0%</strong>
+        </div>
+        <div class="progress-track"><span id="side-progress-bar"></span></div>
+        <p id="side-progress-text">0 of 0 questions completed</p>
+        <div class="progress-actions">
+          <button type="button" class="text-btn" id="export-progress">Export</button>
+          <button type="button" class="text-btn" id="import-progress">Import</button>
+          <button type="button" class="text-btn text-btn-muted" id="reset-progress">Reset</button>
+        </div>
+        <input type="file" id="progress-file" accept="application/json,.json" hidden>
+        <p class="storage-note">Progress is stored only in this browser. Export a backup before changing device.</p>
+      </div>
+
+      <p class="side-note">Actual PYQs are labelled. Predictions are clearly marked and are not guaranteed.</p>
+    </aside>
+
+    <button type="button" class="sidebar-scrim" id="sidebar-scrim" aria-label="Close navigation" hidden></button>
+
+    <div class="content-shell">
+      <header class="topbar">
+        <button type="button" class="icon-btn menu-btn" id="menu-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="topbar-title">
+          <strong>BCAC 0022</strong>
+          <span>Operating Systems</span>
+        </div>
+        <div class="global-search-wrap">
+          <label class="sr-only" for="global-search">Search all questions and answers</label>
+          <input type="search" id="global-search" placeholder="Search questions, answers, keywords…" autocomplete="off">
+          <div class="search-results" id="search-results" hidden></div>
+        </div>
+        <button type="button" class="btn btn-outline print-btn" id="print-btn">Print page</button>
+      </header>
+
+      <main id="main" tabindex="-1">
+        <section class="view" id="view-dashboard" data-view="dashboard">
+          <div class="hero">
+            <div class="hero-copy">
+              <p class="eyebrow">Exam-focused study pack · Hinglish</p>
+              <h1>Operating Systems,<br><em>only what matters.</em></h1>
+              <p class="hero-text">Five supplied papers, the official syllabus and Assignment 2 ke basis par bana focused revision resource. Actual PYQs, repeated concepts, predicted questions aur step-by-step numericals — sab ek jagah.</p>
+              <div class="hero-actions">
+                <a href="#pyq" class="btn btn-primary" data-goto-priority="1" data-goto-section="pyq">Start with Priority 1</a>
+                <a href="#numerical" class="btn btn-outline">Open numerical practice</a>
+              </div>
+              <p class="micro-note">Marks extract me nahi diye gaye hain. Jahan marks available nahi, wahan “not given” likha hai. Predictions guarantee nahi hain.</p>
+              <p class="offline-hero-note"><span aria-hidden="true">✓</span> Single-file offline edition — copy this HTML file to any laptop or phone and open it directly. No internet or installation needed.</p>
+            </div>
+            <div class="hero-side">
+              <div class="progress-ring" id="dash-progress-ring">
+                <div class="progress-ring-inner">
+                  <strong id="dash-progress-percent">0%</strong>
+                  <span>prepared</span>
+                </div>
+              </div>
+              <p id="dash-progress-text">0 of 0 questions completed</p>
+              <div class="hero-mini-stats" id="dash-mini-stats"></div>
+            </div>
+          </div>
+
+          <div class="stat-grid" id="dash-stats"></div>
+
+          <div class="dashboard-grid">
+            <section class="panel">
+              <div class="panel-head">
+                <div><p class="eyebrow">Priority map</p><h2>Where the marks are</h2></div>
+                <a href="#important" class="quiet-link">Important questions →</a>
+              </div>
+              <div id="dash-priority" class="priority-list"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <div><p class="eyebrow">Supplied papers</p><h2>Source coverage</h2></div>
+                <span class="small-muted">5 papers + Assignment 2</span>
+              </div>
+              <div id="dash-papers" class="paper-list"></div>
+            </section>
+          </div>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div><p class="eyebrow">Cross-paper analysis</p><h2>Repeated concepts</h2></div>
+              <span class="small-muted">Frequency = number of supplied papers containing the concept</span>
+            </div>
+            <div id="dash-repeated" class="repeat-grid"></div>
+          </section>
+
+          <div class="dashboard-grid">
+            <section class="panel">
+              <div class="panel-head"><div><p class="eyebrow">Last-minute order</p><h2>What to revise first</h2></div></div>
+              <ol class="study-plan">
+                <li><strong>Process + OS basics:</strong> states, schedulers, kernel types, OS services, OS types.</li>
+                <li><strong>Two high-yield numerical skills:</strong> CPU scheduling and Banker’s Algorithm.</li>
+                <li><strong>Synchronization + deadlock:</strong> critical section, semaphores, classical problems, four conditions.</li>
+                <li><strong>Memory numericals:</strong> paging/address translation, page replacement, allocation fits.</li>
+                <li><strong>Disk + I/O + files:</strong> disk scheduling, buffering/spooling/caching, allocation and permissions.</li>
+                <li><strong>Finish with:</strong> Quick Revision → predicted questions → write formulas from memory.</li>
+              </ol>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><div><p class="eyebrow">Source audit</p><h2>Assumptions & ambiguities</h2></div></div>
+              <div id="dash-audit" class="audit-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="view-pyq" data-view="pyq" hidden>
+          <div class="page-head">
+            <p class="eyebrow">Section A · Actual previous papers</p>
+            <h1>Repeated PYQs</h1>
+            <p>Actual questions and concept variations from the supplied papers. Repeated concepts are flagged; one-off actual questions are included rather than discarded. Marks are shown only where available; otherwise “not given”.</p>
+            <div class="legend-row"><span class="badge badge-pyq">Actual PYQ</span><span class="badge badge-assignment">Assignment-linked</span><span class="badge badge-num">Numerical</span></div>
+          </div>
+          <div class="toolbar" data-filter-section="pyq">
+            <input type="search" class="local-search" placeholder="Search this section…" aria-label="Search repeated PYQs">
+            <select class="filter-module" aria-label="Filter by module"><option value="all">All modules</option><option value="I">Module I</option><option value="II">Module II</option></select>
+            <select class="filter-priority" aria-label="Filter by priority"><option value="all">All priorities</option><option value="1">Priority 1</option><option value="2">Priority 2</option><option value="3">Priority 3</option></select>
+            <select class="filter-type" aria-label="Filter by type"><option value="all">All types</option><option value="theory">Theory</option><option value="numerical">Numerical</option></select>
+            <select class="filter-source" aria-label="Filter by source"><option value="all">All sources</option><option value="A">Mid 2024-25</option><option value="B">End 2024-25</option><option value="C">Mid 2025-26</option><option value="D">End 2025-26</option><option value="E">Mid 2026-27</option><option value="AS2">Assignment 2</option></select>
+            <button type="button" class="btn btn-small btn-outline expand-all">Expand all</button>
+            <button type="button" class="btn btn-small btn-outline clear-filters">Clear</button>
+            <span class="result-count" aria-live="polite"></span>
+          </div>
+          <div class="question-list" id="pyq-list"></div>
+        </section>
+
+        <section class="view" id="view-important" data-view="important" hidden>
+          <div class="page-head">
+            <p class="eyebrow">Section B · High-yield syllabus questions</p>
+            <h1>Most Important Questions</h1>
+            <p>Syllabus-critical topics, one-off PYQs and Assignment 2 material, with answers written for 3-mark and 5-mark exam responses.</p>
+            <div class="legend-row"><span class="badge badge-important">Important</span><span class="badge badge-pyq">Actual PYQ</span><span class="badge badge-assignment">Assignment 2</span><span class="badge badge-prediction">Prediction</span></div>
+          </div>
+          <div class="toolbar" data-filter-section="important">
+            <input type="search" class="local-search" placeholder="Search this section…" aria-label="Search important questions">
+            <select class="filter-module" aria-label="Filter by module"><option value="all">All modules</option><option value="I">Module I</option><option value="II">Module II</option></select>
+            <select class="filter-priority" aria-label="Filter by priority"><option value="all">All priorities</option><option value="1">Priority 1</option><option value="2">Priority 2</option><option value="3">Priority 3</option></select>
+            <select class="filter-type" aria-label="Filter by type"><option value="all">All types</option><option value="theory">Theory</option><option value="numerical">Numerical</option></select>
+            <select class="filter-source" aria-label="Filter by source"><option value="all">All sources</option><option value="A">Mid 2024-25</option><option value="B">End 2024-25</option><option value="C">Mid 2025-26</option><option value="D">End 2025-26</option><option value="E">Mid 2026-27</option><option value="AS2">Assignment 2</option></select>
+            <button type="button" class="btn btn-small btn-outline expand-all">Expand all</button>
+            <button type="button" class="btn btn-small btn-outline clear-filters">Clear</button>
+            <span class="result-count" aria-live="polite"></span>
+          </div>
+          <div class="question-list" id="important-list"></div>
+        </section>
+
+        <section class="view" id="view-predicted" data-view="predicted" hidden>
+          <div class="page-head">
+            <p class="eyebrow">Section C · Clearly labelled predictions</p>
+            <h1>Predicted Questions</h1>
+            <p>Ye questions actual PYQs nahi hain. Ye syllabus + previous-paper pattern par based reasonable predictions hain, with complete answers. Koi question certain nahi hai.</p>
+            <div class="callout callout-warning"><strong>Prediction, not a guarantee.</strong> Pehle actual PYQs aur important questions prepare karo. Ye section last me revise karna.</div>
+          </div>
+          <div class="toolbar" data-filter-section="predicted">
+            <input type="search" class="local-search" placeholder="Search predictions…" aria-label="Search predicted questions">
+            <select class="filter-module" aria-label="Filter by module"><option value="all">All modules</option><option value="I">Module I</option><option value="II">Module II</option></select>
+            <select class="filter-priority" aria-label="Filter by priority"><option value="all">All priorities</option><option value="1">Priority 1</option><option value="2">Priority 2</option><option value="3">Priority 3</option></select>
+            <select class="filter-type" aria-label="Filter by type"><option value="all">All types</option><option value="theory">Theory</option><option value="numerical">Numerical</option></select>
+            <select class="filter-source" aria-label="Filter by source"><option value="all">All sources</option><option value="A">Mid 2024-25</option><option value="B">End 2024-25</option><option value="C">Mid 2025-26</option><option value="D">End 2025-26</option><option value="E">Mid 2026-27</option><option value="AS2">Assignment 2</option></select>
+            <button type="button" class="btn btn-small btn-outline expand-all">Expand all</button>
+            <button type="button" class="btn btn-small btn-outline clear-filters">Clear</button>
+            <span class="result-count" aria-live="polite"></span>
+          </div>
+          <div class="question-list" id="predicted-list"></div>
+        </section>
+
+        <section class="view" id="view-numerical" data-view="numerical" hidden>
+          <div class="page-head">
+            <p class="eyebrow">Section D · Learn the method, then solve</p>
+            <h1>Complete Numerical Practice</h1>
+            <p>Har family ka method zero se: formula, steps, solved source numerical, tables/Gantt charts, final answer and extra practice. Arithmetic ko double-check kiya gaya hai.</p>
+            <div class="toolbar toolbar-numerical" data-filter-section="numerical">
+              <input type="search" class="local-search" placeholder="Search numericals…" aria-label="Search numerical practice">
+              <select class="filter-module" aria-label="Filter by module"><option value="all">All modules</option><option value="I">Module I</option><option value="II">Module II</option></select>
+              <select class="filter-priority" aria-label="Filter by priority"><option value="all">All priorities</option><option value="1">Priority 1</option><option value="2">Priority 2</option><option value="3">Priority 3</option></select>
+              <select class="filter-source" aria-label="Filter by source"><option value="all">All sources</option><option value="A">Mid 2024-25</option><option value="B">End 2024-25</option><option value="C">Mid 2025-26</option><option value="D">End 2025-26</option><option value="E">Mid 2026-27</option><option value="AS2">Assignment 2</option></select>
+              <select class="filter-algorithm" aria-label="Filter by algorithm"><option value="all">All algorithms</option></select>
+              <button type="button" class="btn btn-small btn-outline expand-all">Expand all solutions</button>
+              <button type="button" class="btn btn-small btn-outline clear-filters">Clear</button>
+              <span class="result-count" aria-live="polite"></span>
+            </div>
+            <div class="guide-jump" id="guide-jump"></div>
+          </div>
+          <div id="numerical-guides"></div>
+        </section>
+
+        <section class="view" id="view-revision" data-view="revision" hidden>
+          <div class="page-head">
+            <p class="eyebrow">Last 60 minutes</p>
+            <h1>Quick Revision</h1>
+            <p>Definitions, differences, formulas, algorithm steps and exam keywords. Print karke last-minute revision ke liye use karo.</p>
+            <div class="revision-jump"><a href="#rev-definitions">Definitions</a><a href="#rev-differences">Differences</a><a href="#rev-formulas">Formulas</a><a href="#rev-algorithms">Algorithms</a><a href="#rev-keywords">Keywords</a></div>
+          </div>
+          <section class="revision-section" id="rev-definitions"><div class="section-heading"><h2>One-line definitions</h2><span class="small-muted">Write these first in 3-mark answers</span></div><div id="revision-definitions" class="glossary-grid"></div></section>
+          <section class="revision-section" id="rev-differences"><div class="section-heading"><h2>Most-asked differences</h2><span class="small-muted">Table format saves time</span></div><div id="revision-differences"></div></section>
+          <section class="revision-section" id="rev-formulas"><div class="section-heading"><h2>Formula sheet</h2><span class="small-muted">Numericals me units check karo</span></div><div id="revision-formulas" class="formula-grid"></div></section>
+          <section class="revision-section" id="rev-algorithms"><div class="section-heading"><h2>Algorithm steps</h2><span class="small-muted">Sequence yaad karo, rote mat maro</span></div><div id="revision-algorithms" class="algo-grid"></div></section>
+          <section class="revision-section" id="rev-keywords"><div class="section-heading"><h2>Exam keywords</h2><span class="small-muted">Answer me ye words clearly likho</span></div><div id="revision-keywords"></div></section>
+        </section>
+
+        <section class="view" id="view-modules" data-view="modules" hidden>
+          <div class="page-head">
+            <p class="eyebrow">Official curriculum · Session 2024-25</p>
+            <h1>Module-wise Study</h1>
+            <p>Supplied syllabus ke topics, concise exam points aur linked questions. Module I = OS, processes, scheduling, deadlock, memory. Module II = I/O, files, shell.</p>
+          </div>
+          <div class="module-tabs" role="tablist" aria-label="Select module">
+            <button type="button" class="module-tab active" data-module-tab="I" role="tab" aria-selected="true">Module I</button>
+            <button type="button" class="module-tab" data-module-tab="II" role="tab" aria-selected="false">Module II</button>
+          </div>
+          <div id="module-study"></div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>BCAC 0022 Operating Systems · BCA 2nd Year, Semester 3 · Built for focused end-term revision.</p>
+        <p>Single-file offline edition. All questions, answers, solutions and tables are embedded in this HTML file.</p>
+        <p>Actual PYQs are from the supplied paper extracts. Predictions are practice questions, not guarantees.</p>
+      </footer>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="revision.js"></script>
+  <script src="questions.js"></script>
+  <script src="numericals.js"></script>
+  <script src="script.js"></script>
+  <noscript><div class="noscript-warning">JavaScript is disabled. This study guide needs JavaScript enabled to render its embedded questions and answers. No internet connection is required.</div></noscript>
+</body>
+</html>
